@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChapínMarket | Ecommerce Guatemalteco</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f7f7f7;
+            color: #222;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0057a8, #00a0df);
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ffd447;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd447;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 50, 100, 0.65), rgba(0, 50, 100, 0.65)),
+                url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 420px;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 40px 8%;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: #ffd447;
+            color: #222;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #ffbd00;
+        }
+
+        section {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #0057a8;
+            margin-bottom: 30px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .category-card h3 {
+            margin-top: 10px;
+            color: #0057a8;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            min-width: 220px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            color: #0057a8;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #009b5a;
+            margin: 10px 0;
+            font-size: 20px;
+        }
+
+        .product-info button {
+            width: 100%;
+            background: #0057a8;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .product-info button:hover {
+            background: #003f7d;
+        }
+
+        .cart-box {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+            gap: 10px;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #0057a8;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            line-height: 1.6;
+        }
+
+        .info-card h3 {
+            color: #0057a8;
+            margin-bottom: 10px;
+        }
+
+        .comment-section {
+            background: #eaf5ff;
+            border-left: 8px solid #0057a8;
+            border-radius: 12px;
+            padding: 30px;
+            line-height: 1.7;
+        }
+
+        .comment-section h3 {
+            color: #0057a8;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #003f7d;
+            color: white;
+            text-align: center;
+            padding: 25px 8%;
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: #ffd447;
+            color: #222;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                text-align: center;
+                justify-content: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Chapín<span>Market</span></div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#carrito">Carrito</a>
+            <a href="#comentario">Comentario IT</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Productos chapines a un clic de distancia</h1>
+            <p>
+                ChapínMarket es un prototipo de eCommerce guatemalteco orientado a la venta de productos típicos,
+                artesanales y de consumo local, conectando clientes digitales con negocios nacionales.
+            </p>
+            <a href="#productos" class="btn">Ver productos</a>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Categorías principales</h2>
+        <div class="categories">
+            <div class="category-card">
+                <div style="font-size: 40px;">☕</div>
+                <h3>Café Guatemalteco</h3>
+                <p>Productos de Antigua, Huehuetenango y Atitlán.</p>
+            </div>
+            <div class="category-card">
+                <div style="font-size: 40px;">🧵</div>
+                <h3>Artesanías</h3>
+                <p>Textiles, bolsos, recuerdos y productos hechos a mano.</p>
+            </div>
+            <div class="category-card">
+                <div style="font-size: 40px;">🍬</div>
+                <h3>Dulces Típicos</h3>
+                <p>Sabores tradicionales de Guatemala.</p>
+            </div>
+            <div class="category-card">
+                <div style="font-size: 40px;">🥑</div>
+                <h3>Productos Locales</h3>
+                <p>Alimentos y productos nacionales para el hogar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos">
+        <h2 class="section-title">Catálogo de productos</h2>
+        <div class="filters">
+            <input type="text" id="searchInput" placeholder="Buscar producto..." onkeyup="renderProducts()" />
+            <select id="categoryFilter" onchange="renderProducts()">
+                <option value="Todos">Todas las categorías</option>
+                <option value="Café">Café</option>
+                <option value="Artesanías">Artesanías</option>
+                <option value="Dulces">Dulces</option>
+                <option value="Locales">Locales</option>
+            </select>
+        </div>
+        <div class="products" id="productContainer"></div>
+    </section>
+
+    <section id="carrito">
+        <h2 class="section-title">Carrito de compras</h2>
+        <div class="cart-box">
+            <div id="cartItems">No hay productos en el carrito.</div>
+            <div class="cart-total" id="cartTotal">Total: Q0.00</div>
+            <br />
+            <button class="btn" onclick="checkout()">Finalizar compra simulada</button>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Estructura del sitio</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>1. Página de inicio</h3>
+                <p>
+                    Presenta la identidad comercial del negocio, una propuesta de valor clara y acceso rápido al catálogo.
+                    Esto ayuda a que el usuario entienda de inmediato qué vende el sitio.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>2. Catálogo digital</h3>
+                <p>
+                    Permite visualizar productos, precios, categorías y descripciones. Esta parte representa la digitalización
+                    del inventario físico hacia una plataforma web accesible desde cualquier computadora.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>3. Filtros de búsqueda</h3>
+                <p>
+                    Los filtros y el buscador mejoran la experiencia del usuario, reducen el tiempo de navegación y demuestran
+                    el uso de tecnologías de información para facilitar la toma de decisiones de compra.
+                </p>
+            </div>
+            <div class="info-card">
+                <h3>4. Carrito de compras</h3>
+                <p>
+                    Simula el proceso básico de compra en línea. Aunque este prototipo no procesa pagos reales, muestra cómo
+                    funcionaría una tienda digital con selección de productos y cálculo automático del total.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="comentario">
+        <h2 class="section-title">Comentario personal sobre Administración de IT</h2>
+        <div class="comment-section">
+            <h3>Transformación digital y digitalización</h3>
+            <p>
+                Este prototipo representa cómo un negocio tradicional guatemalteco puede iniciar un proceso de transformación
+                digital al pasar de vender únicamente en una tienda física a ofrecer sus productos por medio de una página web.
+                La digitalización se observa en el catálogo de productos, el carrito de compras y los filtros de búsqueda, ya que
+                convierten procesos manuales en funciones digitales más rápidas, ordenadas y accesibles.
+            </p>
+            <br />
+            <h3>Uso de tecnologías de la información</h3>
+            <p>
+                El sitio utiliza HTML, CSS y JavaScript como tecnologías básicas para construir una solución funcional y fácil de
+                publicar en GitHub Pages. Desde el punto de vista de Administración de IT, este tipo de herramienta permite a una
+                empresa mejorar su presencia digital, ampliar su mercado, reducir barreras geográficas y recolectar información
+                útil sobre los intereses de sus clientes.
+            </p>
+            <br />
+            <h3>Valor para el negocio</h3>
+            <p>
+                Un eCommerce como ChapínMarket puede apoyar a pequeños productores, artesanos y comercios locales de Guatemala,
+                permitiéndoles competir en un mercado más moderno. Además, fortalece la relación entre tecnología y estrategia
+                empresarial, ya que la tecnología no solo se usa como soporte operativo, sino como una herramienta para vender más,
+                llegar a nuevos clientes y mejorar la experiencia de compra.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>ChapínMarket</strong> | Prototipo académico de eCommerce orientado a Guatemala</p>
+        <p>Desarrollado con HTML, CSS y JavaScript para publicación en GitHub Pages.</p>
+        <p>@2026 Gabriel Figueros Cardona. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Café de Antigua",
+                category: "Café",
+                price: 85,
+                description: "Café tostado artesanal de alta calidad, producido en Antigua Guatemala.",
+                image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 2,
+                name: "Bolsa típica artesanal",
+                category: "Artesanías",
+                price: 150,
+                description: "Bolsa elaborada con textiles tradicionales guatemaltecos.",
+                image: "https://images.unsplash.com/photo-1603400521630-9f2de124b33b?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 3,
+                name: "Dulces típicos surtidos",
+                category: "Dulces",
+                price: 45,
+                description: "Caja con cocadas, canillitas de leche, colochos de guayaba y dulces tradicionales.",
+                image: "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 4,
+                name: "Miel natural de Guatemala",
+                category: "Locales",
+                price: 60,
+                description: "Miel 100% natural producida por apicultores nacionales.",
+                image: "https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 5,
+                name: "Café de Huehuetenango",
+                category: "Café",
+                price: 95,
+                description: "Café premium con notas intensas y aroma característico de la región occidental.",
+                image: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 6,
+                name: "Pulsera artesanal",
+                category: "Artesanías",
+                price: 30,
+                description: "Pulsera hecha a mano con colores inspirados en la cultura maya.",
+                image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 7,
+                name: "Salsa picante chapina",
+                category: "Locales",
+                price: 35,
+                description: "Salsa artesanal con chile cobanero, ideal para comida típica guatemalteca.",
+                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+                id: 8,
+                name: "Canillitas de leche",
+                category: "Dulces",
+                price: 38,
+                description: "Dulce tradicional guatemalteco elaborado a base de leche y azúcar.",
+                image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=900&q=80"
+            }
+        ];
+
+        let cart = [];
+
+        function renderProducts() {
+            const container = document.getElementById("productContainer");
+            const searchValue = document.getElementById("searchInput").value.toLowerCase();
+            const categoryValue = document.getElementById("categoryFilter").value;
+
+            const filteredProducts = products.filter(product => {
+                const matchesSearch = product.name.toLowerCase().includes(searchValue) ||
+                    product.description.toLowerCase().includes(searchValue);
+                const matchesCategory = categoryValue === "Todos" || product.category === categoryValue;
+                return matchesSearch && matchesCategory;
+            });
+
+            container.innerHTML = "";
+
+            if (filteredProducts.length === 0) {
+                container.innerHTML = "<p>No se encontraron productos.</p>";
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-info">
+                            <span class="badge">${product.category}</span>
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <div class="price">Q${product.price.toFixed(2)}</div>
+                            <button onclick="addToCart(${product.id})">Agregar al carrito</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(item => item.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            renderCart();
+            alert(product.name + " fue agregado al carrito.");
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            renderCart();
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById("cartItems");
+            const cartTotal = document.getElementById("cartTotal");
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = "No hay productos en el carrito.";
+                cartTotal.innerHTML = "Total: Q0.00";
+                return;
+            }
+
+            cartItems.innerHTML = "";
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                cartItems.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            Cantidad: ${item.quantity} | Subtotal: Q${subtotal.toFixed(2)}
+                        </div>
+                        <button onclick="removeFromCart(${item.id})">Eliminar</button>
+                    </div>
+                `;
+            });
+
+            cartTotal.innerHTML = "Total: Q" + total.toFixed(2);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("El carrito está vacío. Agrega productos antes de finalizar la compra.");
+                return;
+            }
+
+            alert("Compra simulada realizada correctamente. En una versión real, aquí se integraría una pasarela de pago, facturación y gestión de inventario.");
+            cart = [];
+            renderCart();
+        }
+
+        renderProducts();
+        renderCart();
+    </script>
+</body>
+</html>
